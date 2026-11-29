@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Anotações de projetos</title>
+<style>
+:root{--bg:#f6f5f2;--sf:#fff;--tx:#1d1d1b;--mu:#6b6a65;--bd:#e3e1db;--ac:#2f6fed;--rd:#d64545;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161615;--sf:#1f1f1d;--tx:#ecebe6;--mu:#9a9992;--bd:#33332f;--ac:#6b9bff;--rd:#ef6a6a}}
+:root[data-theme="dark"]{--bg:#161615;--sf:#1f1f1d;--tx:#ecebe6;--mu:#9a9992;--bd:#33332f;--ac:#6b9bff;--rd:#ef6a6a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{height:100%;margin:0}
+body{font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx)}
+.app{display:grid;grid-template-columns:300px 1fr;height:100%}
+aside{background:var(--sf);border-right:1px solid var(--bd);display:flex;flex-direction:column;min-height:0;padding:16px;gap:10px}
+.top{display:flex;justify-content:space-between;align-items:center}
+h1{font-size:18px;margin:0}
+input,select,textarea{font:inherit;color:inherit;background:var(--sf);border:1px solid var(--bd);border-radius:8px;padding:8px 10px;width:100%;box-sizing:border-box}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--ac);outline-offset:-1px}
+textarea{resize:none;overflow:hidden;min-height:64px;line-height:1.5}
+button{font:inherit;color:inherit;background:transparent;border:1px solid var(--bd);border-radius:8px;padding:6px 12px;cursor:pointer}
+button:hover{border-color:var(--mu)}
+.pri{background:var(--ac);border-color:var(--ac);color:#fff}
+#chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:2px 10px;font-size:12px;border-radius:99px}
+.chip.on{background:var(--ac);border-color:var(--ac);color:#fff}
+#lista{flex:1;overflow:auto;display:flex;flex-direction:column;gap:2px}
+.item{display:flex;gap:10px;align-items:center;text-align:left;border:0;padding:8px 10px;width:100%}
+.item:hover,.item.on{background:var(--bg)}
+.dot{width:9px;height:9px;border-radius:50%;flex:none}
+.it{display:flex;flex-direction:column;min-width:0}
+.it b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it small,.mu,.vazio{color:var(--mu)}
+.it small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vazio{padding:8px 10px;margin:0}
+.foot{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--mu);flex-wrap:wrap}
+.foot span{flex:1}
+.foot .btn{border:1px solid var(--bd);border-radius:8px;padding:4px 10px;cursor:pointer}
+main{overflow:auto;padding:28px clamp(16px,4vw,48px)}
+main>*{max-width:820px;margin-left:auto;margin-right:auto}
+.boas{text-align:center;padding-top:12vh}
+.boas p{color:var(--mu)}
+.nome{font-size:26px;font-weight:700;border:0;background:transparent;padding:4px 0}
+.meta{display:grid;grid-template-columns:200px 1fr;gap:8px;margin:6px 0 8px}
+.tabs{display:flex;gap:6px;margin:18px auto 14px;align-items:center;border-bottom:1px solid var(--bd);padding-bottom:10px}
+.tabs .on{background:var(--ac);border-color:var(--ac);color:#fff}
+.sp{flex:1}
+.del,.x{color:var(--rd)}
+.nota{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:12px}
+.nh{display:flex;gap:6px;margin-bottom:8px}
+.nt{font-weight:600}
+.md{padding:2px 4px}
+.md h3,.md h4,.md h5{margin:.8em 0 .3em}
+.md p,.md ul{margin:.4em 0}
+.md pre{background:var(--bg);padding:12px;border-radius:8px;overflow-x:auto}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.9em;background:var(--bg);padding:1px 5px;border-radius:4px}
+pre code{padding:0;background:none}
+.md a{color:var(--ac)}
+.prog{height:6px;background:var(--bd);border-radius:9px;overflow:hidden;margin-bottom:12px}
+.prog i{display:block;height:100%;background:var(--ac)}
+ul.tl{list-style:none;padding:0;margin:0 0 12px}
+.tl li{display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.tl input[type=checkbox]{width:18px;height:18px;flex:none}
+.tl li.ok .tt{text-decoration:line-through;color:var(--mu)}
+@media (max-width:760px){html,body{height:auto}.app{display:block;height:auto}aside{border-right:0;border-bottom:1px solid var(--bd)}#lista{max-height:220px}.meta{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+<div class="top"><h1>Projetos</h1><button class="pri" data-a="novo">+ Novo</button></div>
+<input id="busca" type="search" placeholder="Buscar em projetos e notas…">
+<div id="chips"></div>
+<div id="lista"></div>
+<div class="foot"><span id="modo"></span><button id="exp">Exportar</button><label class="btn">Importar<input id="imp" type="file" accept=".json" hidden></label></div>
+</aside>
+<main id="main"></main>
+</div>
+<script>
+const $=s=>document.querySelector(s),main=$("#main");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ST={ideia:["Ideia","#8b5cf6"],planejando:["Planejando","#2f6fed"],dev:["Em desenvolvimento","#d98e04"],pausado:["Pausado","#8a8a85"],feito:["Concluído","#2e9e5b"]};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const LS="projetos-notas-v1";
+let P=new Map(),cur=null,q="",flt="",tab="notas",col=null,ready=false,base="";
+const ed=new Set(),timers={};
+const setModo=(t,temp)=>{$("#modo").textContent=t;if(!temp)base=t;else setTimeout(()=>$("#modo").textContent=base,3000)};
+const lsSave=()=>{try{localStorage.setItem(LS,JSON.stringify([...P.values()]))}catch(e){}};
+const clone=o=>JSON.parse(JSON.stringify(o));
+const autosize=t=>{t.style.height="auto";t.style.height=t.scrollHeight+2+"px"};
+
+function md(s){
+  const blocks=[];
+  s=esc(s).replace(/```\w*\n([\s\S]*?)```/g,(_,c)=>{blocks.push("<pre><code>"+c+"</code></pre>");return "\u0000"+(blocks.length-1)+"\u0000"});
+  const inl=t=>t.replace(/`([^`]+)`/g,"<code>$1</code>").replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>").replace(/\*([^*]+)\*/g,"<i>$1</i>").replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
+  let out="",list=false,m;
+  for(const l of s.split("\n")){
+    if(m=l.match(/^[-*] (.*)/)){if(!list){out+="<ul>";list=true}out+="<li>"+inl(m[1])+"</li>";continue}
+    if(list){out+="</ul>";list=false}
+    if(m=l.match(/^(#{1,3}) (.*)/)){const n=m[1].length+2;out+="<h"+n+">"+inl(m[2])+"</h"+n+">"}
+    else if(/^\u0000\d+\u0000$/.test(l))out+=l;
+    else if(l.trim())out+="<p>"+inl(l)+"</p>";
+  }
+  if(list)out+="</ul>";
+  return out.replace(/\u0000(\d+)\u0000/g,(_,i)=>blocks[i]);
+}
+
+function persist(p){
+  if(col)col.doc(p.id).set(clone(p)).catch(()=>setModo("Erro ao salvar",true));
+  else lsSave();
+}
+function save(p,now){
+  p.atualizado=Date.now();
+  clearTimeout(timers[p.id]);
+  const run=()=>{delete timers[p.id];persist(p)};
+  if(now)run();else timers[p.id]=setTimeout(run,700);
+}
+
+const match=p=>{
+  if(flt&&p.status!==flt)return false;
+  if(!q)return true;
+  return [p.nome,p.descricao,p.tags,...(p.notas||[]).flatMap(n=>[n.titulo,n.texto]),...(p.tarefas||[]).map(t=>t.texto)].join(" ").toLowerCase().includes(q);
+};
+const stOf=p=>ST[p.status]||ST.ideia;
+
+function renderSide(){
+  $("#chips").innerHTML=[["","Todos"],...Object.entries(ST).map(([k,v])=>[k,v[0]])].map(([k,l])=>`<button class="chip${flt===k?" on":""}" data-flt="${k}">${l}</button>`).join("");
+  const L=[...P.values()].filter(match).sort((a,b)=>(b.atualizado||0)-(a.atualizado||0));
+  $("#lista").innerHTML=!ready?`<p class="vazio">Carregando…</p>`:L.length?L.map(p=>{
+    const t=p.tarefas||[],f=t.filter(x=>x.ok).length;
+    return `<button class="item${p.id===cur?" on":""}" data-open="${p.id}"><span class="dot" style="background:${stOf(p)[1]}"></span><span class="it"><b>${esc(p.nome||"Sem título")}</b><small>${esc(p.tags||stOf(p)[0])}${t.length?` · ${f}/${t.length}`:""}</small></span></button>`;
+  }).join(""):`<p class="vazio">${P.size?"Nenhum resultado.":"Nenhum projeto ainda."}</p>`;
+}
+
+const notasHTML=p=>`<div>${(p.notas||[]).map(n=>{const e=ed.has(n.id);return `<article class="nota"><div class="nh"><input class="nt" data-n="${n.id}" data-k="titulo" value="${esc(n.titulo)}" placeholder="Título da nota"><button data-a="ver" data-id="${n.id}">${e?"Visualizar":"Editar"}</button><button class="x" data-a="delnota" data-id="${n.id}">Excluir</button></div>${e?`<textarea data-n="${n.id}" data-k="texto" placeholder="Escreva em Markdown: títulos, listas, **negrito** e blocos de código">${esc(n.texto)}</textarea>`:`<div class="md">${n.texto?md(n.texto):'<p class="mu">Nota vazia.</p>'}</div>`}</article>`}).join("")||'<p class="vazio">Nenhuma nota ainda.</p>'}<button class="pri" data-a="addnota">+ Nova nota</button></div>`;
+
+const tarefasHTML=(p,pc)=>`<div><div class="prog"><i style="width:${pc}%"></i></div><ul class="tl">${(p.tarefas||[]).map(t=>`<li class="${t.ok?"ok":""}"><input type="checkbox" data-tc="${t.id}"${t.ok?" checked":""}><input class="tt" data-t="${t.id}" value="${esc(t.texto)}"><button class="x" data-a="deltarefa" data-id="${t.id}">✕</button></li>`).join("")}</ul><input id="nt" placeholder="Nova tarefa e Enter"></div>`;
+
+function renderMain(){
+  const p=P.get(cur);
+  if(!p){main.innerHTML=`<div class="boas"><h2>Suas anotações de projetos</h2><p>Crie um projeto para registrar ideias, decisões, stack e tarefas em um só lugar.</p><button class="pri" data-a="novo">+ Novo projeto</button></div>`;return}
+  const t=p.tarefas||[],f=t.filter(x=>x.ok).length,pc=t.length?Math.round(f/t.length*100):0;
+  main.innerHTML=`<div>
+<input class="nome" data-f="nome" value="${esc(p.nome)}" placeholder="Nome do projeto">
+<div class="meta"><select data-f="status">${Object.entries(ST).map(([k,v])=>`<option value="${k}"${p.status===k?" selected":""}>${v[0]}</option>`).join("")}</select><input data-f="tags" value="${esc(p.tags)}" placeholder="Stack e tags: html, css, js…"></div>
+<textarea data-f="descricao" placeholder="Resumo: objetivo, público e escopo">${esc(p.descricao)}</textarea></div>
+<div class="tabs"><button class="${tab==="notas"?"on":""}" data-tab="notas">Notas (${(p.notas||[]).length})</button><button class="${tab==="tarefas"?"on":""}" data-tab="tarefas">Tarefas (${f}/${t.length})</button><span class="sp"></span><button class="del" data-a="delp">Excluir projeto</button></div>
+${tab==="notas"?notasHTML(p):tarefasHTML(p,pc)}`;
+  main.querySelectorAll("textarea").forEach(autosize);
+}
+const render=()=>{renderSide();renderMain()};
+
+const conf=(b,fn)=>{
+  if(b.dataset.c){fn();return}
+  b.dataset.c=1;const o=b.textContent;b.textContent="Confirmar?";
+  setTimeout(()=>{if(b.isConnected){delete b.dataset.c;b.textContent=o}},3000);
+};
+
+main.addEventListener("input",e=>{
+  const el=e.target,p=P.get(cur);if(!p)return;
+  if(el.dataset.f){p[el.dataset.f]=el.value;save(p);renderSide()}
+  else if(el.dataset.n){const n=p.notas.find(x=>x.id===el.dataset.n);if(n){n[el.dataset.k]=el.value;save(p)}}
+  else if(el.dataset.t){const t=p.tarefas.find(x=>x.id===el.dataset.t);if(t){t.texto=el.value;save(p)}}
+  if(el.tagName==="TEXTAREA")autosize(el);
+});
+main.addEventListener("change",e=>{
+  const el=e.target,p=P.get(cur);
+  if(p&&el.dataset.tc){const t=p.tarefas.find(x=>x.id===el.dataset.tc);t.ok=el.checked;save(p,true);render()}
+});
+main.addEventListener("keydown",e=>{
+  const el=e.target,p=P.get(cur);
+  if(p&&el.id==="nt"&&e.key==="Enter"&&el.value.trim()){
+    (p.tarefas||(p.tarefas=[])).push({id:uid(),texto:el.value.trim(),ok:false});
+    save(p,true);render();$("#nt").focus();
+  }
+});
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-a],[data-tab],[data-open],[data-flt]");if(!b)return;
+  const d=b.dataset,p=P.get(cur);
+  if(d.flt!==undefined){flt=d.flt;renderSide();return}
+  if(d.open){cur=d.open;tab="notas";render();if(innerWidth<760)main.scrollIntoView({behavior:"smooth"});return}
+  if(d.tab){tab=d.tab;renderMain();return}
+  if(d.a==="novo"){
+    const n={id:uid(),nome:"Novo projeto",status:"ideia",tags:"",descricao:"",notas:[],tarefas:[],atualizado:Date.now()};
+    P.set(n.id,n);cur=n.id;tab="notas";save(n,true);render();
+    const i=main.querySelector(".nome");i.focus();i.select();return;
+  }
+  if(!p)return;
+  if(d.a==="addnota"){
+    const n={id:uid(),titulo:"",texto:"",criado:Date.now()};
+    (p.notas||(p.notas=[])).push(n);ed.add(n.id);save(p,true);renderMain();
+    const ts=main.querySelectorAll("textarea[data-n]");ts[ts.length-1].focus();
+  }else if(d.a==="ver"){ed.has(d.id)?ed.delete(d.id):ed.add(d.id);renderMain()}
+  else if(d.a==="delnota")conf(b,()=>{p.notas=p.notas.filter(x=>x.id!==d.id);save(p,true);renderMain()});
+  else if(d.a==="deltarefa"){p.tarefas=p.tarefas.filter(x=>x.id!==d.id);save(p,true);render()}
+  else if(d.a==="delp")conf(b,()=>{
+    const id=cur;clearTimeout(timers[id]);delete timers[id];P.delete(id);cur=null;
+    if(col)col.doc(id).delete().catch(()=>setModo("Erro ao excluir",true));else lsSave();
+    render();
+  });
+});
+
+$("#busca").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();renderSide()});
+
+$("#exp").onclick=async()=>{
+  try{
+    const d=await claude.use("downloads");
+    if(!d)return setModo("Download indisponível",true);
+    await d.save({filename:"projetos-"+new Date().toISOString().slice(0,10)+".json",data:JSON.stringify([...P.values()],null,2)});
+  }catch(e){}
+};
+$("#imp").onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{
+    const a=JSON.parse(await f.text());if(!Array.isArray(a))throw 0;
+    a.forEach(p=>{if(p&&p.id&&p.nome!==undefined){p.notas=p.notas||[];p.tarefas=p.tarefas||[];P.set(p.id,p);save(p,true)}});
+    render();setModo("Importação concluída",true);
+  }catch(x){setModo("Arquivo inválido",true)}
+  e.target.value="";
+};
+
+render();
+(async()=>{
+  let db=null;
+  try{db=window.claude&&await claude.use("db")}catch(e){}
+  if(db){
+    col=db.collection("projetos");setModo("Sincronizado");
+    col.onSnapshot(s=>{
+      const seen=new Set();
+      s.docs.forEach(d=>{seen.add(d.id);if(!timers[d.id])P.set(d.id,clone(d.data()))});
+      [...P.keys()].forEach(k=>{if(!seen.has(k)&&!timers[k]&&Date.now()-(P.get(k).atualizado||0)>5000)P.delete(k)});
+      ready=true;if(cur&&!P.has(cur))cur=null;
+      renderSide();if(!main.contains(document.activeElement))renderMain();
+    },()=>setModo("Erro de sincronização",true));
+  }else{
+    setModo("Armazenamento local");
+    try{JSON.parse(localStorage.getItem(LS)||"[]").forEach(p=>P.set(p.id,p))}catch(e){}
+    ready=true;render();
+  }
+})();
+</script>
+</body>
+</html>
